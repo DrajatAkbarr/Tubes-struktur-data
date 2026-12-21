@@ -1,3 +1,4 @@
 *.jpg
 program
 .DS_Store
+*.exe
