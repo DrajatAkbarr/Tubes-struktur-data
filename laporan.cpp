@@ -60,3 +60,15 @@ bool hapusMenu(adrMenu &root, ListPesanan L, ListRelasi R, string kode) {
     root = hapusNodeBST(root, kode);
     return true;
 }
+
+static int hitungTotalPorsi(ListRelasi R, string kode) {
+    int total = 0;
+    adrRelasi q = R.first;
+    while (q != Nil) {
+        if (q->info.kode == kode) {
+            total += q ->info.porsi;
+        }
+        q = q->next;
+    }
+    return total;
+}
