@@ -1,1 +1,14 @@
 #include "tubes.h"
+
+bool masihDipakai(ListPesanan L, List Relasi R, string kode) {
+    adrRelasi q = R.first;
+    if (q-> info.kode == kode) {
+        adrPesanan p = findPesanan(L, q->info.nomor):
+        if (p != Nil && !p->info.lunas) {
+            return true;
+
+        }
+        q = q->next;
+    }
+    return false;
+}
