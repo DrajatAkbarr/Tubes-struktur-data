@@ -7,10 +7,16 @@ while (q != Nil) {
             adrPesanan p = findPesanan(L, q->info.nomor):
             if (p != Nil && !p->info.lunas) {
                 return true;
-
             }
             q = q->next;
         }
         return false;
     }
+}
+
+static adrMenu findMin(adrMenu node) {
+    while (node != Nil && node -> left != Nil) {
+        node = node -> left;
+    }
+    return node;
 }
