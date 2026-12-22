@@ -47,3 +47,16 @@ static adrMenu hapusNodeBST(adrMenu root, string kode) {
     }
     return root;
 }
+
+bool hapusMenu(adrMenu &root, ListPesanan L, ListRelasi R, string kode) {
+    if (searchMenu(root, kode) == Nil) {
+        cout << "menu dengan kode " << kode << " tidak ditemukan" << endl;
+        return false;
+    }
+    if(masihDipakai(L, R, kode)) {
+        cout << "menu tidak dapat dihapus karena masih ada di pesanan yang belum lunas" << endl;
+        return false;
+    }
+    root = hapusNodeBST(root, kode);
+    return true;
+}
