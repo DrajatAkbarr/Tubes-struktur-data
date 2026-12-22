@@ -87,3 +87,25 @@ static void cariTerlaris(adrMenu root, ListRelasi R, adrMenu &terlaris, int &max
     cariTerlaris(root->left, R, terlaris, maxPorsi);
     cariTerlaris(root->right, R, terlaris, maxPorsi);
 }
+
+void menuTerlaris(adrMenu root, ListRelasi R) {
+    if (root == Nil) {
+        cout << "daftar menu kosong" << endl;
+        return;
+    }
+
+    adrMenu terlaris = Nil;
+    int maxPorsi = 0;
+    cariTerlaris(root, R, terlaris, maxPorsi);
+
+    if (terlaris == Nil || maxPorsi == 0) {
+        cout << "belum ada menu yang terjual" << endl;
+    } else {
+        cout << "=== MENU TERLARIS ===" << endl;
+        cout << "Kode: " << terlaris->info.kode << endl;
+        cout << "Nama: " << terlaris->info.nama << endl;
+        cout << "Kategori: " << terlaris->info.kategori << endl;
+        cout << "Harga: " << terlaris->info.harga << endl;
+        cout << "Terjual: " << maxPorsi << " porsi" << endl;
+    }
+}
