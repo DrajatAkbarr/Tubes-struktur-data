@@ -4,14 +4,14 @@ bool masihDipakai(ListPesanan L, ListRelasi R, string kode) {
     adrRelasi q = R.first;
 while (q != Nil) {
         if (q-> info.kode == kode) {
-            adrPesanan p = findPesanan(L, q->info.nomor):
+            adrPesanan p = findPesanan(L, q->info.nomor);
             if (p != Nil && !p->info.lunas) {
                 return true;
             }
-            q = q->next;
         }
-        return false;
+        q = q->next;
     }
+    return false;
 }
 
 static adrMenu findMin(adrMenu node) {
@@ -105,7 +105,7 @@ void menuTerlaris(adrMenu root, ListRelasi R) {
         cout << "Kode: " << terlaris->info.kode << endl;
         cout << "Nama: " << terlaris->info.nama << endl;
         cout << "Kategori: " << terlaris->info.kategori << endl;
-        cout << "Harga: " << terlaris->info.harga << endl;
+        cout << "Harga: Rp. " << terlaris->info.harga << endl;
         cout << "Terjual: " << maxPorsi << " porsi" << endl;
     }
 }
