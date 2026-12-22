@@ -1,6 +1,6 @@
 #include "tubes.h"
 
-bool masihDipakai(ListPesanan L, List Relasi R, string kode) {
+bool masihDipakai(ListPesanan L, ListRelasi R, string kode) {
     adrRelasi q = R.first;
 while (q != Nil) {
         if (q-> info.kode == kode) {
