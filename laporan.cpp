@@ -20,3 +20,30 @@ static adrMenu findMin(adrMenu node) {
     }
     return node;
 }
+
+static adrMenu hapusNodeBST(adrMenu root, string kode) {
+    if (root == Nil) {
+        return Nil;
+    }
+
+    if (kode < root->info.kode) {
+        root->left = hapusNodeBST(root->left, kode);
+    } else if (kode > root->info.kode) {
+        root->right = hapusNodeBST(root->right, kode);
+    } else {
+        if (root->left == Nil) {
+            adrMenu temp = root->right;
+            delete root;
+            return temp;
+        } else if (root->right == Nil) {
+            adrMenu temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        adrMenu succ = findMin(root->right);
+        root->info = succ->info;
+        root->right = hapusNodeBST(root->right, succ->info.kode);
+    }
+    return root;
+}
