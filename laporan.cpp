@@ -72,3 +72,18 @@ static int hitungTotalPorsi(ListRelasi R, string kode) {
     }
     return total;
 }
+
+static void cariTerlaris(adrMenu root, ListRelasi R, adrMenu &terlaris, int &maxPorsi) {
+    if (root == Nil) {
+        return;
+    }
+
+    int total = hitungTotalPorsi(R, root->info.kode);
+    if (total > maxPorsi) {
+        maxPorsi = total;
+        terlaris = root;
+    }
+
+    cariTerlaris(root->left, R, terlaris, maxPorsi);
+    cariTerlaris(root->right, R, terlaris, maxPorsi);
+}
